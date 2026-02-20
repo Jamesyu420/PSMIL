@@ -132,8 +132,8 @@ def SubMLE(X, Y, A, mu1_ground, mu0_ground, Sigma_ground, pi_ground, est,
     beta_hat = np.linalg.solve(Sigma_hat, mu1_hat - mu0_hat)
 
     gamma_im = np.exp(alpha_n + np.sum(X * beta_hat, axis=2))
-    gamma_im = gamma_im / (1 + gamma_im)
-    gamma = np.sum(gamma_im) / (M * N)
+    gamma_im = gamma_im / (1 + gamma_im) * Y[:, np.newaxis]
+    gamma = np.sum(gamma_im) / (M * np.sum(Y))
 
     s_im = np.random.binomial(1, gamma_im.flatten()).reshape(N, M)
     s_a1 = s_im * A
