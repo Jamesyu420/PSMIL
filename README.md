@@ -60,8 +60,9 @@ The following code files in the `Robustness` folder can be used to reproduce the
 ```
 ├── Robustness
 │   ├── Study1_hetePi
-│   ├── Study2_SpatialCorr
-│   ├── Study3_ConIndep
+│   ├── Study2_SpatialCorr_A
+│   ├── Study3_SpatialCorr_X
+│   ├── Study4_ConIndep
 │   ├── para_est_KmeansInsInit.pkl
 ```
 

@@ -207,7 +207,7 @@ def SubMLE(X, Y, A, mu1_ground, mu0_ground, Sigma_ground, pi_ground, est,
 
         Sigma_new = Sigma_new + eps * np.eye(Sigma_new.shape[0])
         Omega_new = np.linalg.inv(Sigma_new)
-        aa = (mu0_new.T@Omega_new@mu0_new-mu1_new.T@Omega@mu1_new)/2+np.log(pi_new/(1-pi_new))
+        aa = (mu0_new.T@Omega_new@mu0_new-mu1_new.T@Omega_new@mu1_new)/2+np.log(pi_new/(1-pi_new))
         delta = Omega_new@(mu1_new-mu0_new)
         pi_im = 1 - 1/(1+np.exp(X@delta+aa))
         t2 = time.time()
