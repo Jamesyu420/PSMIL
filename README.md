@@ -1,8 +1,8 @@
 # Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning
 
-This repository provides reproducible codes for the following working paper:
+This repository provides reproducible codes for the following paper:
 
-> Yu, B., Li, X., Zhou, J., and Wang, H. Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning, Working Paper.
+> Yu, B., Li, X., Zhou, J., and Wang, H. Detecting Breast Carcinoma Metastasis on Whole-Slide Images by Partially Subsampled Multiple Instance Learning, The Annals of Applied Statistics, To appear.
 
 For an easy application of the proposed PSMIL method in this paper, you may also call the [PSMIL](https://test.pypi.org/project/PSMIL/) package.
 
