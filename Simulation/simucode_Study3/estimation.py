@@ -112,11 +112,7 @@ def BagMLE(X, Y, mu1_ground, mu0_ground, Sigma_ground, pi_ground, iter=100, tol=
         # Compute the distance between the t-th step estimator and the (t+1)-th step estimator
         dist = L2norm(mu1, mu1_new) +L2norm(mu0, mu0_new) + L2norm(Sigma, Sigma_new) + L2norm(pi, pi_new)
         if dist < tol:
-        #    print(f'FINISH:{t}-{np.round(t2-t1,2)}s: mu1={L2norm(mu1, mu1_new)}, mu0={L2norm(mu0, mu0_new)}, sig={L2norm(Sigma, Sigma_new)}')
             break
-        #else:
-        #    print(f'{t}-{np.round(t2-t1,2)}s: mu1={L2norm(mu1, mu1_new)}, mu0={L2norm(mu0, mu0_new)}, sig={L2norm(Sigma, Sigma_new)}')
-        #print(pi_new)
         mu1 = mu1_new.copy()
         mu0 = mu0_new.copy()
         Sigma = Sigma_new.copy()
@@ -217,11 +213,7 @@ def SubMLE(X, Y, A, mu1_ground, mu0_ground, Sigma_ground, pi_ground, est,
         # Compute the distance between the t-th step estimator and the (t+1)-th step estimator
         dist = L2norm(mu1, mu1_new) +L2norm(mu0, mu0_new) + L2norm(Sigma, Sigma_new) + L2norm(pi_hat, pi_new)
         if dist < tol:
-        #    print(f'FINISH:{t}-{np.round(t2-t1,2)}s: mu1={L2norm(mu1, mu1_new)}, mu0={L2norm(mu0, mu0_new)}, sig={L2norm(Sigma, Sigma_new)}')
             break
-        #else:
-        #    print(f'{t}-{np.round(t2-t1,2)}s: mu1={L2norm(mu1, mu1_new)}, mu0={L2norm(mu0, mu0_new)}, sig={L2norm(Sigma, Sigma_new)}')
-        #print(pi_new)
 
         mu1, mu0, Sigma, pi_hat = mu1_new.copy(), mu0_new.copy(), Sigma_new.copy(), pi_new
 

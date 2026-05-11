@@ -158,8 +158,6 @@ def SubMLE(X, Y, A, mu1_ground, mu0_ground, Sigma_ground, pi_ground, est,
     beta_hat = np.linalg.solve(Sigma_hat, mu1_hat - mu0_hat) # Estimate beta by BMLE
     # Compute the subsampling probabilities
     gamma_im = np.exp(alpha_n + np.sum(X * beta_hat, axis=2))
-    # gamma_im = gamma_im / (1 + gamma_im)
-    # gamma = np.sum(gamma_im) / (M * N)
     gamma_im = gamma_im / (1 + gamma_im) * Y[:, np.newaxis]
     gamma = np.sum(gamma_im) / (M * np.sum(Y))
     
@@ -289,4 +287,3 @@ def sub_alphan(X, Y, est, gamma_target, iter=100):
     t2 = time.time()
     print(f'Compute alpha_n based on gamma: {np.round(t2-t1,4)}s')
     return alpha_n
-

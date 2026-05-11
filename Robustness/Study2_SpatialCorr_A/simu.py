@@ -27,16 +27,16 @@ def DataGen(mu1, mu0, Sigma, N, M, pis, lambda0, seed=0):
     angle = np.random.rand(N, M) * 2 * np.pi                                 # Uniform angle
     S = np.stack((radius * np.cos(angle), radius * np.sin(angle)), axis=-1)  # Spatial location S
 
-    # Step 2: Define the generating probability of A as now * np.sin(S[0])*np.sin(S[1])
+    # Step 2: Modulate the generating probability of A by spatial location.
     sin_product = np.sin(S[..., 0]) * np.sin(S[..., 1])
     normalized_sin_product = 0.8 + 0.2 * (sin_product - np.min(sin_product)) / (np.max(sin_product) - np.min(sin_product))
     # Here we normalize the product to [0.8,1] to restrict its variability 
-    adjusted_pis = pis.reshape([-1, 1]) * normalized_sin_product  # Now pis
+    adjusted_pis = pis.reshape([-1, 1]) * normalized_sin_product
     Y = 1 * (np.random.rand(N) < lambda0)   
     A = 1 * (np.random.rand(N, M) < adjusted_pis)
     A[Y == 0] = 0 
 
-    # Step 3: Generate X as before
+    # Step 3: Generate features conditional on instance labels.
     X1 = np.random.multivariate_normal(mu1, Sigma, np.sum(A)) 
     X0 = np.random.multivariate_normal(mu0, Sigma, np.sum(1 - A))
     X = np.zeros([N * M, p])
@@ -52,7 +52,7 @@ def DataGen(mu1, mu0, Sigma, N, M, pis, lambda0, seed=0):
         'X': X,
         'A': A,
         'Y': Y,
-        'S': S  # also return S
+        'S': S
     }
 
 
@@ -164,4 +164,3 @@ np.savetxt(save_dir + "pi_bag.csv", BB[:,10,:], delimiter=',')
 np.savetxt(save_dir + "pi_com.csv", BB[:,11,:], delimiter=',')
 
 np.savetxt(save_dir + "bag_iter.csv", BB[:,12,:], delimiter=',')
-

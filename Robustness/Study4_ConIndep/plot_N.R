@@ -42,16 +42,15 @@ msedata$level <- factor(as.numeric(msedata$Estimator),
 ggplot(data=msedata, aes(x=N, y=value, fill=Estimator)) + 
   geom_boxplot_pattern(
     aes(pattern = Estimator),
-    fill = 'gray'  # 设置填充颜色为灰色，所有箱线图颜色一致
+    fill = 'gray'
   ) + 
   labs(x="N", y="log(MSE)") +
   theme(
-    plot.title = element_text(hjust = 0.5, size = 20),  # 调整标题的大小
-    axis.title = element_text(size = 16),  # 调整坐标轴标题的大小
-    axis.text = element_text(size = 14),  # 调整坐标轴标签的大小
+    plot.title = element_text(hjust = 0.5, size = 20),
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 14),
     panel.grid.major = element_blank(), 
     panel.grid.minor = element_blank(),
     panel.background = element_blank(),
     panel.border = element_rect(fill = NA)
   )
-

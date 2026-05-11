@@ -7,7 +7,7 @@ os.environ["MKL_NUM_THREADS"]     = str(NUM_THREADS)
 os.environ["NUMEXPR_NUM_THREADS"] = str(NUM_THREADS)
 os.environ["OMP_NUM_THREADS"]     = str(NUM_THREADS)
 
-NUM_PROCESS = int(NUM_CPU // NUM_THREADS) # 可用在mp.Pool(NUM_PROCESS)中
+NUM_PROCESS = int(NUM_CPU // NUM_THREADS)
 print(f'Number of PROCESSs: {NUM_PROCESS}')
 
 from estimation import *
@@ -27,7 +27,13 @@ def DataGen(mu1, mu0, Sigma, N, M, lambda0=0.5, pi0=0.05, seed=0):
         if Y[i] == 0:
             A[i, :] = 0
         else:
-            A[i, :] = stats.bernoulli.rvs(pi0, size=M)
+            # Positive bags follow Bernoulli(pi0) conditional on at least one
+            # positive instance, as in the conditional-dependence robustness setup.
+            while True:
+                A_i = stats.bernoulli.rvs(pi0, size=M)
+                if np.sum(A_i) > 0:
+                    A[i, :] = A_i
+                    break
 
     X1 = np.random.multivariate_normal(mu1, Sigma, N*M).reshape([N,M,p])
     X0 = np.random.multivariate_normal(mu0, Sigma, N*M).reshape([N,M,p])
@@ -124,7 +130,8 @@ print(s2-s1)
 
 BB = np.array(B)
 
-save_dir = "/teams/WSIresult_1727165526/RobustResult/Study3/"
+save_dir = "/teams/WSIresult_1727165526/RobustResult/Study4/"
+os.makedirs(save_dir, exist_ok=True)
 
 np.savetxt(save_dir + "mu1_ins.csv", BB[:,0,:], delimiter=',')
 np.savetxt(save_dir + "mu1_bag.csv", BB[:,1,:], delimiter=',')
@@ -143,4 +150,3 @@ np.savetxt(save_dir + "pi_bag.csv", BB[:,10,:], delimiter=',')
 np.savetxt(save_dir + "pi_com.csv", BB[:,11,:], delimiter=',')
 
 np.savetxt(save_dir + "violated.csv", BB[:,12,:], delimiter=',')
-

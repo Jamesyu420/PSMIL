@@ -1,4 +1,4 @@
-import os # OMEGA version!
+import os
 
 NUM_CPU = len(os.sched_getaffinity(0))
 print(f'Number of CPUs: {NUM_CPU}')
@@ -7,7 +7,7 @@ os.environ["MKL_NUM_THREADS"]     = str(NUM_THREADS)
 os.environ["NUMEXPR_NUM_THREADS"] = str(NUM_THREADS)
 os.environ["OMP_NUM_THREADS"]     = str(NUM_THREADS)
 
-NUM_PROCESS = int(NUM_CPU // NUM_THREADS) # 可用在mp.Pool(NUM_PROCESS)中
+NUM_PROCESS = int(NUM_CPU // NUM_THREADS)
 print(f'Number of PROCESSs: {NUM_PROCESS}')
 
 from estimation import *
@@ -34,7 +34,6 @@ Omega0 = np.linalg.inv(Sigma0)
 rep = 500
 
 def simulation(r):
-    # if only focus on mu.1
     ErrMu1_ins = []; ErrMu1_bag = []
     ErrMu0_ins = []; ErrMu0_bag = []
     ErrSigma_ins = []; ErrSigma_bag = []
@@ -87,4 +86,3 @@ np.savetxt(save_dir + "ErrSigma_ins.csv", BB[:,4,:], delimiter=',')
 np.savetxt(save_dir + "ErrSigma_bag.csv", BB[:,5,:], delimiter=',')
 np.savetxt(save_dir + "ErrPi_ins.csv", BB[:,6,:], delimiter=',')
 np.savetxt(save_dir + "ErrPi_bag.csv", BB[:,7,:], delimiter=',')
-

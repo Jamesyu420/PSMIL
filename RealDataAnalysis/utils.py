@@ -104,15 +104,14 @@ def maxIOU(pred, ths_list, mask_tumor, mask_tissue):
     return (pred>ths_list[ths]).reshape([w,h]) & mask_tissue, IOU[ths]
 
 def Masktumor(factor, json_path, YY, w, h):
-    mask_tumor = np.zeros((h, w)) # the init mask, and all the value is 0
+    mask_tumor = np.zeros((h, w)) # Initialize an empty tumor mask
 
     if YY==1:
-        # mask tumor
+        # Fill annotated tumor polygons.
         with open(json_path) as f:
             dicts = json.load(f)
         tumor_polygons = dicts['positive']
         for tumor_polygon in tumor_polygons:
-            # plot a polygon
             vertices = np.array(tumor_polygon["vertices"]) / factor
             vertices = vertices.astype(np.int32)
             cv2.fillPoly(mask_tumor, [vertices], (255))
@@ -120,7 +119,7 @@ def Masktumor(factor, json_path, YY, w, h):
     mask_tumor = mask_tumor.astype(bool)
     return mask_tumor
 
-def MaskTissue(img_RGB, RGB_min = 50): # min value for RGB channel
+def MaskTissue(img_RGB, RGB_min = 50): # Minimum RGB threshold for tissue filtering
     img_HSV = rgb2hsv(img_RGB)
 
     background_R = img_RGB[:, :, 0] > threshold_otsu(img_RGB[:, :, 0])
@@ -142,13 +141,13 @@ def reset_keras(GPU = "0"):
     sess = get_session()
 
     try:
-        del classifier # this is from global space - change this as you need
+        del classifier
     except:
         pass
 
-    print(gc.collect()) # if it's done something you should see a number being outputted
+    print(gc.collect())
 
-    # use the same config as you used to create the session
+    # Use the same configuration used to create the session.
     config = tf.compat.v1.ConfigProto()
     config.gpu_options.per_process_gpu_memory_fraction = 0.8
     config.gpu_options.allow_growth = True

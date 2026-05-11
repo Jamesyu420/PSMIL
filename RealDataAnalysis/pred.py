@@ -11,11 +11,11 @@ LEVEL = 7
 
 os.makedirs(OUT_DIR, exist_ok=True)
 
-# load estimated parameters
+# Load estimated parameters
 with open('/workplace/baichen/PSMIL_REVISION/Ours/RealData/para_est_KmeansInsInit.pkl', 'rb') as f:
     est = pickle.load(f)['com10']
 
-# load test slide data 
+# Load test slide data
 with open(os.path.join('/workplace/baichen/PSMIL_REVISION/Ours/RealData/testData', FILENAME + '.pkl'), 'rb') as f:
     slide_data = pickle.load(f)
 
@@ -30,7 +30,7 @@ slide = openslide.OpenSlide(wsi_path)
 w_full, h_full = slide.level_dimensions[LEVEL]
 factor = slide.level_downsamples[LEVEL]
 
-# build tissue & tumor masks
+# Build tissue and tumor masks
 img_RGB = np.array(
     slide.read_region((0, 0), LEVEL, slide.level_dimensions[LEVEL])
 )[:, :, :3]
@@ -47,7 +47,7 @@ mask_tissue_ds = (block_tissue > 0.75 * 16).astype(int)
 
 mask_tumor_ds = A
 
-# instance-level prediction
+# Instance-level prediction
 Sigma_inv = np.linalg.solve(est['Sigma'], np.eye(est['Sigma'].shape[0]))
 beta = Sigma_inv @ (est['mu1'] - est['mu0'])
 intercept = (
@@ -64,7 +64,7 @@ prob_map = prob.reshape(w, h).copy()
 prob_map[prob_map > 1 - np.finfo(np.float64).eps] = 1 - np.finfo(np.float64).eps
 prob_map[mask_tissue_ds == 0] = 0
 
-# ── illustration 
+# Illustrations
 a, b = np.where(prob_map == prob_map.max())
 mid = a.shape[0] // 2 + 1
 patch_tumor = np.array(
@@ -90,14 +90,14 @@ plt.axis('off')
 plt.savefig(os.path.join(OUT_DIR, 'pred_normal.pdf'), bbox_inches='tight')
 plt.close()
 
-# 3) ground-truth tumor mask
+# Ground-truth tumor mask
 plt.figure()
 plt.imshow(mask_tumor_ds, cmap='gray')
 plt.axis('off')
 plt.savefig(os.path.join(OUT_DIR, 'pred_truth.pdf'), bbox_inches='tight')
 plt.close()
 
-# 4) prediction heatmap
+# Prediction heatmap
 plt.figure()
 plt.imshow(prob_map, cmap='gray')
 plt.axis('off')

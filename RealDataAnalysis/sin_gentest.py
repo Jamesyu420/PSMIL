@@ -26,9 +26,9 @@ if __name__ == '__main__':
     from uni.downstream.extract_patch_features import extract_patch_features_from_dataloader
     from uni.downstream.utils import concat_images
 
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")   # Set GPU
+    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")   # Select compute device
     device_ids = list(range(torch.cuda.device_count()))                       # Get all available GPU device IDs
-    print(device, device_ids)                                                 # Print current GPU and all GPUs
+    print(device, device_ids)                                                 # Print selected device and visible GPUs
 
     from utils import *
     set_seed(i)                                                               # Set random seed
@@ -53,11 +53,11 @@ if __name__ == '__main__':
     p = 512                                 # Dimensionality of embedded features
     level = 7                               # WSI zoom level for extracting masks
     patchsize = 2 ** (level+2)              # Patch size for extracted images
-    thres = 75                              # How to define an instance - thresholding percentage
+    thres = 75                              # Instance-label threshold on tumor-area percentage
 
     output_path = '/teams/WSIresult_1727165526/RealDataResult/'+ str(patchsize) + '_' + str(thres) + '/testXAY/'
     
-    block_size = (patchsize,patchsize)      # Size of block size
+    block_size = (patchsize,patchsize)      # Patch block size
 
     import time
     import pickle
@@ -163,7 +163,7 @@ if __name__ == '__main__':
     X = X.reshape([ww*hh,p])
     X = X.reshape(1,M,p)
     
-    # Save to single pkl file
+    # Save the test slide data.
     with open(output_path + filename[:-4] + '.pkl', 'wb') as file:
         pickle.dump({'A': A, 'X': X}, file)
 

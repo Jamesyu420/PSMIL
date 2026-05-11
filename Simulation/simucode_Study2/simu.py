@@ -7,7 +7,7 @@ os.environ["MKL_NUM_THREADS"]     = str(NUM_THREADS)
 os.environ["NUMEXPR_NUM_THREADS"] = str(NUM_THREADS)
 os.environ["OMP_NUM_THREADS"]     = str(NUM_THREADS)
 
-NUM_PROCESS = int(NUM_CPU // NUM_THREADS) # 可用在mp.Pool(NUM_PROCESS)中
+NUM_PROCESS = int(NUM_CPU // NUM_THREADS)
 print(f'Number of PROCESSs: {NUM_PROCESS}')
 
 from estimation import *
@@ -18,12 +18,12 @@ import time
 def DataGen(mu1, mu0, Sigma, N, M, pis, lambda0, seed=0):
     p = len(mu1)
     np.random.seed(seed)
-    Y = 1*(np.random.rand(N)<lambda0) # 伯努利分布
+    Y = 1*(np.random.rand(N)<lambda0)
     A = 1*(np.random.rand(N,M)<pis.reshape([-1,1]))
     A[Y == 0] =0 
     
     np.random.seed(seed)
-    X1 = np.random.multivariate_normal(mu1, Sigma, np.sum(A)) # reshape对吗
+    X1 = np.random.multivariate_normal(mu1, Sigma, np.sum(A))
     X0 = np.random.multivariate_normal(mu0, Sigma, np.sum(1-A))
     X = np.zeros([N*M, p]); 
     X[A.reshape(-1) == 1] = X1; 

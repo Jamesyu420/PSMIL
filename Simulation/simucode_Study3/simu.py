@@ -7,7 +7,7 @@ os.environ["MKL_NUM_THREADS"]     = str(NUM_THREADS)
 os.environ["NUMEXPR_NUM_THREADS"] = str(NUM_THREADS)
 os.environ["OMP_NUM_THREADS"]     = str(NUM_THREADS)
 
-NUM_PROCESS = int(NUM_CPU // NUM_THREADS) # 可用在mp.Pool(NUM_PROCESS)中
+NUM_PROCESS = int(NUM_CPU // NUM_THREADS)
 print(f'Number of PROCESSs: {NUM_PROCESS}')
 
 from estimation import *
@@ -15,7 +15,6 @@ from generation import *
 import numpy as np
 import time
 
-# Nlist = np.array([20,50])
 Nlist =  np.array([50, 100, 200, 500, 1000])
 M = 1000
 p = 20
@@ -110,5 +109,3 @@ np.savetxt(save_dir + "Sigma_com.csv", BB[:,9,:], delimiter=',')
 np.savetxt(save_dir + "pi_ins.csv", BB[:,10,:], delimiter=',')
 np.savetxt(save_dir + "pi_bag.csv", BB[:,11,:], delimiter=',')
 np.savetxt(save_dir + "pi_com.csv", BB[:,12,:], delimiter=',')
-
-

@@ -7,7 +7,7 @@ os.environ["MKL_NUM_THREADS"]     = str(NUM_THREADS)
 os.environ["NUMEXPR_NUM_THREADS"] = str(NUM_THREADS)
 os.environ["OMP_NUM_THREADS"]     = str(NUM_THREADS)
 
-NUM_PROCESS = int(NUM_CPU // NUM_THREADS) # 可用在mp.Pool(NUM_PROCESS)中
+NUM_PROCESS = int(NUM_CPU // NUM_THREADS)
 print(f'Number of PROCESSs: {NUM_PROCESS}')
 
 from estimation import *

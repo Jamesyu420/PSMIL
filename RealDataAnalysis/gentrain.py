@@ -12,9 +12,9 @@ from uni import get_encoder
 from uni.downstream.extract_patch_features import extract_patch_features_from_dataloader
 from uni.downstream.utils import concat_images
 
-device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")   # Set GPU
+device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")   # Select compute device
 device_ids = list(range(torch.cuda.device_count()))                       # Get all available GPU device IDs
-print(device, device_ids)                                                 # Print current GPU and all GPUs
+print(device, device_ids)                                                 # Print selected device and visible GPUs
 
 # Initialize memory cache tool and display CUDA info
 mc = MemCache()
@@ -78,13 +78,13 @@ N = len(file_list)           # Number of bags
 Mplus = 100000               # Number of random sampling instances
 M = 10000                    # Number of final instances 
 p = 512                      # Dimensionality of embedded features
-X = np.zeros([N,M,p])        # X: feature 
+X = np.zeros([N,M,p])        # Embedded features
 level = 7                    # WSI zoom level for extracting masks
 patch_size = 2 ** (level+2)  # Patch size for extracted images
 Y = np.zeros([N])            # Y: bag-level label
 # Set tumor labels to 1 (files starting with 't' are tumor files)
 Y[0:next((i for i, filename in enumerate(file_list) if not filename.startswith('t')), None)] = 1
-thres = 75                   # How to define an instance - thresholding percentage
+thres = 75                   # Instance-label threshold on tumor-area percentage
 
 # Initialize lists for handling problematic files
 problem_file = []
@@ -97,7 +97,7 @@ import time
 for file in file_list:
     start = time.time()  # Record the start time of file processing
     i += 1               # Increment file index
-    set_seed(i)          # Random seed
+    set_seed(i)          # Set random seed
     
     # Determine file paths based on the sample label (tumor or normal)
     if Y[i]==1:          # Tumor
@@ -131,8 +131,8 @@ for file in file_list:
 
     # Define instance labels
     inslbl = np.full(Mplus, -1)                                               # Set all labels to -1 by default - not considered
-    inslbl[mask_tumor_area >= thres / 100] = 1                                # Set to be tumor if tumor area > thres
-    inslbl[(mask_tumor_area < thres / 100) & (mask_tissue_area >= 0.75)] = 0  # Set to be tissue if tissue area > 75%
+    inslbl[mask_tumor_area >= thres / 100] = 1                                # Label as tumor if tumor area exceeds the threshold
+    inslbl[(mask_tumor_area < thres / 100) & (mask_tissue_area >= 0.75)] = 0  # Label as tissue if tissue area exceeds 75%
 
     # Scale the sampled points and convert to integer type
     sampled_points = (sampled_points * 2 ** level).astype(np.int32)
@@ -145,7 +145,7 @@ for file in file_list:
         problem_file.append(file)
         problem_index.append(i)
         continue
-    valid_indices[chosen_zeros] = True   # Sample those valid center points
+    valid_indices[chosen_zeros] = True   # Keep the sampled valid center points
     
     
     inslbl = inslbl[valid_indices]       # Define the instance label
@@ -157,12 +157,12 @@ for file in file_list:
     x_coords = np.array([center[0] - patch_size / 2 for center in valid_centers], dtype=int)
     y_coords = np.array([center[1] - patch_size / 2 for center in valid_centers], dtype=int)
 
-    sample_loc[i] = valid_centers        # Collect the sampled locations
+    sample_loc[i] = valid_centers        # Store the sampled locations
 
     # Iterate over valid centers and corresponding coordinates
     for k, (x, y) in enumerate(zip(x_coords, y_coords)):
         img = slide.read_region((y, x), 0, (patch_size, patch_size))  # (width, height)
-        insimg[k, :, :, :] = np.array(img)[:, :, :3] / 255.0          # Obtain the sub-images
+        insimg[k, :, :, :] = np.array(img)[:, :, :3] / 255.0          # Store the patch image
     
     A[i,:] = inslbl
     insimg = np.transpose(insimg, (0, 3, 1, 2))
@@ -238,7 +238,7 @@ for file in file_list:
     end = time.time()
     print(i,mid-start, end-mid)
     
-# Save to pkl
+# Save the training data.
 
 with open('/teams/WSIresult_1727165526/RealDataResult/' + str(patch_size) + '_' + str(thres) + '/train_XAY.pkl', 'wb') as file:
     pickle.dump({'X': X, 'A':A, 'Y':Y,
