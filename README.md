@@ -111,6 +111,15 @@ Finally, the predictive results can be then obtained.
 python pred.py
 ```
 
+## Reference
+
+If you find any of the source code in this repository useful for your work, please consider to cite:
+
+> Detecting breast carcinoma metastasis on whole-slide images by partially subsampled multiple instance learning.
+> Baichen Yu, Xuetong Li, Jing Zhou, and Hansheng Wang.
+> *Annals of Applied Statistics*, 2026, 20 (3).
+> DOI: https://doi.org/10.1214/26-AOAS2189.
+
 ## Contact
 
 If you have any problem, please feel free to contact [Baichen Yu](mailto:baichen.yu@stu.pku.edu.cn) and [Prof. Xuetong Li](mailto:xtong_li@xjtu.edu.cn).
